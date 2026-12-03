@@ -31,19 +31,9 @@ class AdminUser extends MySqlQuery<'adminUser'> {
     const ag = db.a.adminGroup();
 
     return this.select(au, [
-      db.columns(
-        au,
-        'id',
-        'email',
-        'name',
-        'tel',
-        'is_lock',
-        'login_fail_count',
-        'must_password_change',
-        'create_date'
-      ),
-      db.columns(agu, 'admin_group_id'),
-      db.columns(ag, 'name as admin_group_name'),
+      db.col(au, 'id', 'email', 'name', 'tel', 'is_lock', 'login_fail_count', 'must_password_change', 'create_date'),
+      db.col(agu, 'admin_group_id'),
+      db.col(ag, 'name as admin_group_name'),
     ])
       .leftJoin(agu, db.eq(agu.admin_user_id, au.id))
       .leftJoin(ag, db.eq(ag.id, agu.admin_group_id))
@@ -75,8 +65,8 @@ class AdminUser extends MySqlQuery<'adminUser'> {
     const ag = db.a.adminGroup();
 
     return this.select(au, [
-      db.columns([au, 'id', 'name', 'email'], [agu, 'admin_group_id']),
-      db.columns(ag, 'name as group_name'),
+      db.col([au, 'id', 'name', 'email'], [agu, 'admin_group_id']),
+      db.col(ag, 'name as group_name'),
     ])
       .leftJoin(agu, db.eq(agu.admin_user_id, au.id))
       .leftJoin(ag, db.eq(ag.id, agu.admin_group_id))
@@ -98,7 +88,7 @@ class AdminUser extends MySqlQuery<'adminUser'> {
     const ag = db.a.adminGroup();
 
     const [info] = await this.select(au, [
-      db.columns(
+      db.col(
         [au, 'id', 'name', 'email', 'tel', 'must_password_change', 'is_lock', 'create_date'],
         [agu, 'admin_group_id'],
         [ag, 'name as admin_group_name']
@@ -137,7 +127,7 @@ class AdminUser extends MySqlQuery<'adminUser'> {
     const ag = db.a.adminGroup();
 
     const [info] = await this.select(au, [
-      db.columns(au, 'id', 'email', 'must_password_change'),
+      db.col(au, 'id', 'email', 'must_password_change'),
       {
         admin_group_id: db.coalesceNumber(agu.admin_group_id, 0),
         is_super_admin: db.coalesceBoolean(db.sql`${agu.admin_group_id} = 1`, false),

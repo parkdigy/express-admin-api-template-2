@@ -34,7 +34,7 @@ class AdminUserAccessLog extends MySqlQuery<'adminUserAccessLog'> {
 
     return this.select(
       l,
-      db.columns(
+      db.col(
         [l, 'id', 'admin_user_id', 'admin_user_access_key_id', 'url', 'create_date'],
         [u, 'email'],
         [k, 'type', 'title']

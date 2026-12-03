@@ -70,7 +70,7 @@ class AdminMenu extends MySqlQuery<'adminMenu'> {
     const builder = (() => {
       if (is_super_admin) {
         return this.select(am, [
-          db.columns(am),
+          db.col(am),
           {
             read: db.sqlBoolean(true),
             write: db.sqlBoolean(true),
@@ -78,7 +78,7 @@ class AdminMenu extends MySqlQuery<'adminMenu'> {
           },
         ]);
       } else {
-        return this.select(am, db.columns([am], [agm, 'read', 'write', 'export']))
+        return this.select(am, db.col([am], [agm, 'read', 'write', 'export']))
           .leftJoin(agm, db.eq(agm, { admin_menu_id: am.id, admin_group_id, read: true }))
           .where(db.eq(am.is_super_admin_menu, false));
       }
@@ -107,9 +107,9 @@ class AdminMenu extends MySqlQuery<'adminMenu'> {
 
     const list = await (() => {
       if (admin_group_id === undefined) {
-        return this.select(am, db.columns(am));
+        return this.select(am, db.col(am));
       } else {
-        return this.select(am, db.columns([am], [agm, 'read', 'write', 'export'])).leftJoin(
+        return this.select(am, db.col([am], [agm, 'read', 'write', 'export'])).leftJoin(
           agm,
           db.eq(agm, { admin_menu_id: am.id, admin_group_id })
         );

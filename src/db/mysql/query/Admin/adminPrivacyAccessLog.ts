@@ -27,8 +27,8 @@ class AdminPrivacyAccessLog extends MySqlQuery<'adminPrivacyAccessLog'> {
     const au = db.a.adminUser();
 
     return this.select(al, [
-      db.columns(al, 'id', 'admin_user_id', 'type', 'reason', 'parent_id', 'create_date'),
-      db.columns(au, 'name as admin_user_name'),
+      db.col(al, 'id', 'admin_user_id', 'type', 'reason', 'parent_id', 'create_date'),
+      db.col(au, 'name as admin_user_name'),
     ])
       .innerJoin(au, db.eq(au.id, al.admin_user_id))
       .where(

@@ -15,7 +15,7 @@ class AdminGroup extends MySqlQuery<'adminGroup'> {
     const ag = db.a.adminGroup();
 
     return this.select(ag, [
-      db.columns(ag, 'id', 'name', 'is_lock'),
+      db.col(ag, 'id', 'name', 'is_lock'),
       options?.user_count && {
         user_count: db.q.adminGroupUser
           .select({

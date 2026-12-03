@@ -19,7 +19,7 @@ class AdminUserActivity extends MySqlQuery<'adminUserActivity'> {
     const pau = db.a.adminUser('pau');
 
     const builder = this.select(aua, [
-      db.columns(
+      db.col(
         [
           aua,
           'id',

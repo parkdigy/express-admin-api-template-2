@@ -66,10 +66,7 @@ export default function (menus: string | string[], role = menu.Role.Read) {
       const am = db.a.adminMenu();
 
       const adminGroupMenuList = await db.q.adminGroupMenu
-        .select(agm, [
-          db.columns(agm, 'read', 'write', 'export'),
-          db.columns(am, 'is_super_admin_menu', 'is_all_user_menu'),
-        ])
+        .select(agm, [db.col(agm, 'read', 'write', 'export'), db.col(am, 'is_super_admin_menu', 'is_all_user_menu')])
         .innerJoin(am, db.eq(am.id, agm.admin_menu_id))
         .where(
           db.and(agm, {

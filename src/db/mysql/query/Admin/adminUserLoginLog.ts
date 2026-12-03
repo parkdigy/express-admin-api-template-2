@@ -35,10 +35,7 @@ class AdminUserLoginLog extends MySqlQuery<'adminUserLoginLog'> {
 
     return this.select(
       aull,
-      db.columns(
-        [aull, 'id', 'admin_user_id', 'ip_address', 'ip_country', 'ip_city', 'create_date'],
-        [au, 'email', 'name']
-      )
+      db.col([aull, 'id', 'admin_user_id', 'ip_address', 'ip_country', 'ip_city', 'create_date'], [au, 'email', 'name'])
     )
       .innerJoin(au, db.eq(au.id, aull.admin_user_id))
       .where(
