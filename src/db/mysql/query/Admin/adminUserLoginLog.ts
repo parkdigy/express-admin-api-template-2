@@ -30,8 +30,7 @@ class AdminUserLoginLog extends MySqlQuery<'adminUserLoginLog'> {
     keyword_option?: AdminUserLoginLogKeywordOption;
     keyword?: string;
   }) {
-    const aull = db.a.adminUserLoginLog();
-    const au = db.a.adminUser();
+    const { aull, au } = db.a({ adminUserLoginLog: 'aull', adminUser: 'au' });
 
     return this.select(
       aull,

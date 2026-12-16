@@ -23,8 +23,7 @@ class AdminPrivacyAccessLog extends MySqlQuery<'adminPrivacyAccessLog'> {
     type?: AdminPrivacyAccessLogType;
     admin_user_id?: AdminUserId;
   }) {
-    const al = db.a.adminPrivacyAccessLog();
-    const au = db.a.adminUser();
+    const { al, au } = db.a({ adminPrivacyAccessLog: 'al', adminUser: 'au' });
 
     return this.select(al, [
       db.col(al, 'id', 'admin_user_id', 'type', 'reason', 'parent_id', 'create_date'),

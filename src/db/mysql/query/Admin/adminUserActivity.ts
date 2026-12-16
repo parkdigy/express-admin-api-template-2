@@ -13,10 +13,11 @@ class AdminUserActivity extends MySqlQuery<'adminUserActivity'> {
    * 목록
    ********************************************************************************************************************/
   list({ user_activity_type_id, parent_id }: { user_activity_type_id: AdminUserActivityTypeId; parent_id: number }) {
-    const aua = db.a.adminUserActivity();
-    const au = db.a.adminUser();
-    const pag = db.a.adminGroup('pag');
-    const pau = db.a.adminUser('pau');
+    const { aua, au, pag, pau } = db.a({
+      adminUserActivity: 'aua',
+      adminUser: ['au', 'pau'],
+      adminGroup: 'pag',
+    });
 
     const builder = this.select(aua, [
       db.col(

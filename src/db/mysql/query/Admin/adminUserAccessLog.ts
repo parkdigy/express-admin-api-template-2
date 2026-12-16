@@ -28,9 +28,7 @@ class AdminUserAccessLog extends MySqlQuery<'adminUserAccessLog'> {
     keyword?: string;
     type?: AdminUserAccessKeyType;
   }) {
-    const l = db.a.adminUserAccessLog();
-    const u = db.a.adminUser();
-    const k = db.a.adminUserAccessKey();
+    const { l, u, k } = db.a({ adminUserAccessLog: 'l', adminUser: 'u', adminUserAccessKey: 'k' });
 
     return this.select(
       l,

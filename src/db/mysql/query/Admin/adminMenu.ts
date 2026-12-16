@@ -64,8 +64,7 @@ class AdminMenu extends MySqlQuery<'adminMenu'> {
    * 로그인 관리자 메뉴 목록
    ********************************************************************************************************************/
   async listOfSession({ is_super_admin, admin_group_id }: { is_super_admin: boolean; admin_group_id: AdminGroupId }) {
-    const am = db.a.adminMenu();
-    const agm = db.a.adminGroupMenu();
+    const { agm, am } = db.a({ adminGroupMenu: 'agm', adminMenu: 'am' });
 
     const builder = (() => {
       if (is_super_admin) {
@@ -102,8 +101,7 @@ class AdminMenu extends MySqlQuery<'adminMenu'> {
    * 그룹 수정용 목록
    ********************************************************************************************************************/
   async listForGroupEdit(admin_group_id?: AdminGroupId) {
-    const am = db.a.adminMenu();
-    const agm = db.a.adminGroupMenu();
+    const { am, agm } = db.a({ adminMenu: 'am', adminGroupMenu: 'agm' });
 
     const list = await (() => {
       if (admin_group_id === undefined) {

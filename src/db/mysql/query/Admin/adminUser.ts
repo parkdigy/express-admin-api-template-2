@@ -26,9 +26,7 @@ class AdminUser extends MySqlQuery<'adminUser'> {
     is_lock?: boolean;
     admin_group_id?: AdminGroupId;
   }) {
-    const au = db.a.adminUser();
-    const agu = db.a.adminGroupUser();
-    const ag = db.a.adminGroup();
+    const { au, agu, ag } = db.a({ adminUser: 'au', adminGroupUser: 'agu', adminGroup: 'ag' });
 
     return this.select(au, [
       db.col(au, 'id', 'email', 'name', 'tel', 'is_lock', 'login_fail_count', 'must_password_change', 'create_date'),
@@ -60,9 +58,7 @@ class AdminUser extends MySqlQuery<'adminUser'> {
    * 전체 목록
    ********************************************************************************************************************/
   allList(options?: { is_lock?: boolean }) {
-    const au = db.a.adminUser();
-    const agu = db.a.adminGroupUser();
-    const ag = db.a.adminGroup();
+    const { au, agu, ag } = db.a({ adminUser: 'au', adminGroupUser: 'agu', adminGroup: 'ag' });
 
     return this.select(au, [
       db.col([au, 'id', 'name', 'email'], [agu, 'admin_group_id']),
@@ -83,9 +79,7 @@ class AdminUser extends MySqlQuery<'adminUser'> {
    * 정보
    ********************************************************************************************************************/
   async info(id: AdminUserId) {
-    const au = db.a.adminUser();
-    const agu = db.a.adminGroupUser();
-    const ag = db.a.adminGroup();
+    const { au, agu, ag } = db.a({ adminUser: 'au', adminGroupUser: 'agu', adminGroup: 'ag' });
 
     const [info] = await this.select(au, [
       db.col(
@@ -122,9 +116,7 @@ class AdminUser extends MySqlQuery<'adminUser'> {
    * 로그인 정보
    ********************************************************************************************************************/
   async infoForSession(id: AdminUserId) {
-    const au = db.a.adminUser();
-    const agu = db.a.adminGroupUser();
-    const ag = db.a.adminGroup();
+    const { au, agu, ag } = db.a({ adminUser: 'au', adminGroupUser: 'agu', adminGroup: 'ag' });
 
     const [info] = await this.select(au, [
       db.col(au, 'id', 'email', 'must_password_change'),

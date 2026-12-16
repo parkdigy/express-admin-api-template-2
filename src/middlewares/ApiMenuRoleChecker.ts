@@ -62,8 +62,7 @@ export default function (menus: string | string[], role = menu.Role.Read) {
     if (!granted) {
       // 메뉴의 권한 목록 조회
 
-      const agm = db.a.adminGroupMenu();
-      const am = db.a.adminMenu();
+      const { agm, am } = db.a({ adminGroupMenu: 'agm', adminMenu: 'am' });
 
       const adminGroupMenuList = await db.q.adminGroupMenu
         .select(agm, [db.col(agm, 'read', 'write', 'export'), db.col(am, 'is_super_admin_menu', 'is_all_user_menu')])
